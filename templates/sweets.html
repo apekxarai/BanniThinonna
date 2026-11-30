@@ -1,0 +1,577 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Indian Sweets | BanniThinonna{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* MAIN PAGE */
+
+.sweets-page {
+    background: #fffaf6;
+    padding: 45px 5% 70px;
+    min-height: 65vh;
+}
+
+/* PAGE HEADING */
+
+.sweets-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sweets-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: #70432f;
+    margin-bottom: 12px;
+}
+
+.sweets-heading p {
+    color: #927c70;
+}
+
+/* SWEET CATEGORY FILTERS */
+
+.sweet-filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 45px 0 60px;
+}
+
+.sweet-filter {
+    padding: 14px 28px;
+    border: 1px solid #914d36;
+    border-radius: 30px;
+    background: transparent;
+    color: #914d36;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sweet-filter:hover,
+.sweet-filter.active {
+    background: #914d36;
+    color: white;
+}
+
+/* SWEETS GRID */
+
+.sweets-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* SWEET CARD */
+
+.sweet-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.sweet-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.09);
+}
+
+/* PRODUCT IMAGE */
+
+.sweet-card-image {
+    width: 115px;
+    height: 115px;
+    min-width: 115px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    transition: 0.3s;
+}
+
+.sweet-card-image:hover {
+    transform: scale(1.04);
+}
+
+.no-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5e7dc;
+    font-size: 35px;
+}
+
+/* PRODUCT DETAILS */
+
+.sweet-card-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sweet-name {
+    display: block;
+    color: #70432f;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 7px;
+}
+
+.sweet-name:hover {
+    color: #a45f45;
+}
+
+.sweet-category {
+    display: inline-block;
+    width: fit-content;
+    background: #f8e9de;
+    color: #8b4935;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.sweet-description {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* BUTTONS */
+
+.sweet-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.cart-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 7px;
+    background: #8b4935;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-btn:hover {
+    background: #70432f;
+}
+
+.wishlist-btn {
+    width: 42px;
+    min-width: 42px;
+    border: 1px solid #8b4935;
+    border-radius: 7px;
+    background: white;
+    color: #8b4935;
+    font-size: 19px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.wishlist-btn:hover {
+    background: #f8e9e2;
+}
+
+/* EMPTY PRODUCTS */
+
+.no-sweets {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #80695e;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 900px) {
+    .sweets-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .sweets-heading h1 {
+        font-size: 30px;
+    }
+
+    .sweet-filter {
+        padding: 11px 20px;
+        font-size: 14px;
+    }
+}
+
+@media(max-width: 450px) {
+
+    .sweet-card {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .sweet-card-image {
+        width: 90px;
+        height: 100px;
+        min-width: 90px;
+    }
+
+    .sweet-name {
+        font-size: 18px;
+    }
+
+    .sweet-description {
+        font-size: 12px;
+    }
+
+    .cart-btn {
+        font-size: 12px;
+        padding: 9px 5px;
+    }
+}
+@media(max-width: 900px) {
+    .cakes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+
+<!-- SWEETS PAGE -->
+
+<div class="sweets-page">
+
+    <!-- HEADING -->
+
+    <div class="sweets-heading">
+
+        <h1>Our Delicious Sweets</h1>
+
+        <p>
+            Discover traditional flavours made with love.
+        </p>
+
+    </div>
+
+
+    <!-- SWEET CATEGORY FILTER BUTTONS -->
+
+    <div class="sweet-filters">
+
+        <button class="sweet-filter active"
+                type="button"
+                onclick="filterSweets(this, 'All')">
+            All Sweets
+        </button>
+
+        <button class="sweet-filter"
+                type="button"
+                onclick="filterSweets(this, 'Traditional')">
+            Traditional Sweets
+        </button>
+
+        <button class="sweet-filter"
+                type="button"
+                onclick="filterSweets(this, 'Milk Sweets')">
+            Milk Sweets
+        </button>
+
+        <button class="sweet-filter"
+                type="button"
+                onclick="filterSweets(this, 'Dry Fruits')">
+            Dry Fruit Sweets
+        </button>
+
+        <button class="sweet-filter"
+                type="button"
+                onclick="filterSweets(this, 'Festival')">
+            Festival Specials
+        </button>
+
+    </div>
+
+
+    <!-- SWEETS PRODUCTS -->
+
+    <div class="sweets-grid">
+
+        {% for sweet in sweets %}
+
+            <div class="sweet-card"
+                 data-category="{{ sweet.category }}">
+
+                <!-- PRODUCT IMAGE -->
+
+                <a href="{% url 'sweet_detail' sweet.id %}">
+
+                    {% if sweet.image %}
+
+                        <img
+                            src="{{ sweet.image }}"
+                            alt="{{ sweet.name }}"
+                            class="sweet-card-image"
+                        >
+
+                    {% else %}
+
+                        <div class="sweet-card-image no-image">
+                            🍬
+                        </div>
+
+                    {% endif %}
+
+                </a>
+
+
+                <!-- PRODUCT DETAILS -->
+
+                <div class="sweet-card-content">
+
+                    <!-- SWEET NAME -->
+
+                    <a
+                        class="sweet-name"
+                        href="{% url 'sweet_detail' sweet.id %}"
+                    >
+                        {{ sweet.name }}
+                    </a>
+
+
+                    <!-- CATEGORY -->
+
+                    <span class="sweet-category">
+                        {{ sweet.get_category_display }}
+                    </span>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <p class="sweet-description">
+                        {{ sweet.description }}
+                    </p>
+
+
+                    <!-- CART AND WISHLIST BUTTONS -->
+
+                    <div class="sweet-actions">
+
+                        <button
+                            class="cart-btn"
+                            type="button"
+                            onclick="addSweetToCart(this)"
+                            data-id="{{ sweet.id }}"
+                            data-name="{{ sweet.name }}"
+                            data-price="{{ sweet.price_per_kg }}"
+                            data-image="{{ sweet.image }}"
+                            data-category="{{ sweet.category }}"
+                        >
+                            🛒 Add to Cart
+                        </button>
+
+
+                        <button
+                            class="wishlist-btn"
+                            type="button"
+                            onclick="addSweetToWishlist(this)"
+                            data-id="{{ sweet.id }}"
+                            data-name="{{ sweet.name }}"
+                            data-price="{{ sweet.price_per_kg }}"
+                            data-image="{{ sweet.image }}"
+                            data-category="{{ sweet.category }}"
+                            title="Add to Wishlist"
+                        >
+                            ♡
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        {% empty %}
+
+            <div class="no-sweets">
+
+                <h2>No sweets available yet!</h2>
+
+                <p>
+                    Please add sweets through Django Admin.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// FILTER SWEETS BY CATEGORY
+
+function filterSweets(button, category) {
+
+    const sweets = document.querySelectorAll('.sweet-card');
+
+    const buttons = document.querySelectorAll('.sweet-filter');
+
+    // UPDATE ACTIVE BUTTON
+
+    buttons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    // FILTER PRODUCTS
+
+    sweets.forEach(sweet => {
+
+        const sweetCategory = sweet.dataset.category;
+
+        if (category === 'All' || sweetCategory === category) {
+
+            sweet.style.display = 'flex';
+
+        } else {
+
+            sweet.style.display = 'none';
+
+        }
+
+    });
+
+}
+
+
+// GET SWEET DETAILS
+
+function getSweetData(button) {
+
+    return {
+
+        id: button.dataset.id,
+
+        name: button.dataset.name,
+
+        price: Number(button.dataset.price),
+
+        price_per_kg: Number(button.dataset.price),
+
+        weight: 1000,
+
+        image: button.dataset.image,
+
+        category: button.dataset.category
+
+    };
+
+}
+
+
+// ADD TO CART
+
+function addSweetToCart(button) {
+
+    let product = getSweetData(button);
+
+    let cart = JSON.parse(
+        localStorage.getItem("bakeryCart")
+    ) || [];
+
+
+    let existing = cart.find(item =>
+        String(item.id) === String(product.id) &&
+        Number(item.weight) === 1000
+    );
+
+
+    if (existing) {
+
+        existing.quantity += 1;
+
+    } else {
+
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+
+    }
+
+
+    localStorage.setItem(
+        "bakeryCart",
+        JSON.stringify(cart)
+    );
+
+
+
+}
+
+
+// ADD TO WISHLIST
+
+function addSweetToWishlist(button) {
+
+    let product = getSweetData(button);
+
+    let wishlist = JSON.parse(
+        localStorage.getItem("bakeryWishlist")
+    ) || [];
+
+
+    let existing = wishlist.find(item =>
+        String(item.id) === String(product.id)
+    );
+
+
+    if (existing) {
+
+        alert("Already in your wishlist!");
+
+        return;
+
+    }
+
+
+    wishlist.push(product);
+
+
+    localStorage.setItem(
+        "bakeryWishlist",
+        JSON.stringify(wishlist)
+    );
+
+
+    alert(product.name + " added to wishlist!");
+
+}
+
+</script>
+
+{% endblock %}
