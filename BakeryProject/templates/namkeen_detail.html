@@ -239,7 +239,7 @@
         <div>
             {% if namkeen.image %}
                 <img
-                    src="{{ namkeen.image.url }}"
+                    src="{{ namkeen.image }}"
                     alt="{{ namkeen.name }}"
                     class="main-image"
                 >
@@ -361,7 +361,7 @@ const namkeenProduct = {
     id: "{{ namkeen.id }}",
     name: "{{ namkeen.name|escapejs }}",
     pricePerKg: Number("{{ namkeen.price_per_kg }}"),
-    image: "{% if namkeen.image %}{{ namkeen.image.url|escapejs }}{% endif %}",
+    image: "{{ namkeen.image|escapejs }}",
     category: "{{ namkeen.category|escapejs }}"
 };
 
